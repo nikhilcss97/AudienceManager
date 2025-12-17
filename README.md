@@ -1,4 +1,4 @@
-# Audience Manager – Real-Time Implementation Scope
+# Audience Manager – Real-Time Architecture
 
 ## 1. Objective
 
