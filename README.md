@@ -85,6 +85,12 @@ Examples:
 - transaction  
 - login_attempt
 
+Each event may include **event attributes**, such as:
+- device_type
+- geo_location
+- payment_method
+- app_version
+
 Characteristics:
 - High throughput  
 - Out-of-order delivery  
@@ -101,7 +107,10 @@ User attributes such as gender or credit score are assumed to be:
 
 ### 6.1 Feature Catalog
 
-Reusable behavioural rules are defined as **features**, not cohorts.
+Reusable behavioural rules are defined as **features**, derived from:
+- Event counts
+- Event attribute filters
+- Rolling aggregations
 
 Example:
 ```
@@ -192,10 +201,9 @@ Cohorts:
 
 ### 9.1 Inputs
 The Cohort Flink job consumes:
-- Feature update stream (Kafka)  
-- User attribute events (Kafka)  
+- Feature update stream (Kafka)
+- User attribute events (Kafka)
 
-It does **not** read from Redis.
 
 ### 9.2 Per-User State
 For each `user_id`, the Cohort job maintains:
